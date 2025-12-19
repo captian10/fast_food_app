@@ -19,6 +19,7 @@ import star from "@/assets/icons/star.png";
 import trash from "@/assets/icons/trash.png";
 import user from "@/assets/icons/user.png";
 
+import Elbasha from "@/assets/images/Elbasha.png"
 import avatar from "@/assets/images/avatar.png";
 import avocado from "@/assets/images/avocado.png";
 import bacon from "@/assets/images/bacon.png";
@@ -199,4 +200,5 @@ export const images = {
     star,
     trash,
     user,
+    Elbasha,
 };
