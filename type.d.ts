@@ -62,6 +62,15 @@ export interface CartItem {
   customizations?: CartCustomization[];
 }
 
+export interface CartItemType {
+  id: string; // menu item id
+  name: string;
+  price: number;
+  image_url: string;
+  quantity: number;
+  customizations?: CartCustomization[];
+}
+
 export interface CartStore {
   items: CartItem[];
   addItem: (item: Omit<CartItem, "quantity">) => void;
