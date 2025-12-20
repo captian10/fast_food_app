@@ -4,8 +4,6 @@ import cn from "clsx";
 import { Redirect, Tabs } from "expo-router";
 import { Image, Text, View } from "react-native";
 import { TabBarIconProps } from "../../type";
-import cart from './cart';
-import profile from './profile';
 
 const TabBarIcon = ({ focused, icon, title }: TabBarIconProps) => (
   <View className="tab-icon">
@@ -82,7 +80,11 @@ export default function TabLayout() {
         options={{
           title: "Profile",
           tabBarIcon: ({ focused }) => (
-            <TabBarIcon focused={focused} title="Profile" icon={images.person} />
+            <TabBarIcon
+              focused={focused}
+              title="Profile"
+              icon={images.person}
+            />
           ),
         }}
       />

@@ -6,7 +6,7 @@ import type { Models } from "react-native-appwrite";
 // ✅ Auth user returned from account.get()
 export type AuthUser = Models.User<Models.Preferences>;
 
-// ✅ Profile document stored in your Database "users" table
+// ✅ Profile document stored in your Database "users" collection
 export interface ProfileUser extends Models.Document {
   name: string;
   email: string;
@@ -23,12 +23,25 @@ export interface MenuItem extends Models.Document {
   calories: number;
   protein: number;
   rating: number;
-  type: string;
+
+  // optional fields depending on your schema
+  type?: string;
+
+  // relation / reference fields you use in queries
+  categories?: string; // category document id (or array if your schema is array)
 }
 
 export interface Category extends Models.Document {
   name: string;
   description: string;
+}
+
+/* ----------------------------- Customizations ----------------------------- */
+
+export interface Customization extends Models.Document {
+  name: string;
+  price: number;
+  type: string; // topping | side | size | crust | ...
 }
 
 /* ---------------------------------- Cart --------------------------------- */
@@ -119,7 +132,13 @@ export interface SignInParams {
   password: string;
 }
 
+/**
+ * ✅ Make these optional so useLocalSearchParams works (may return undefined)
+ */
 export interface GetMenuParams {
-  category: string;
-  query: string;
+  [key: string]: unknown;
+  category?: string;
+  query?: string;
+  limit?: number;
+  offset?: number;
 }
